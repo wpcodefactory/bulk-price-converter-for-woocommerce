@@ -7,6 +7,7 @@ Version: 2.1.0
 Author: WPFactory
 Author URI: https://wpfactory.com
 Requires at least: 5.3
+Requires PHP: 7.4
 Text Domain: bulk-price-converter-for-woocommerce
 Domain Path: /langs
 WC tested up to: 11.3
