@@ -4,7 +4,7 @@ Tags: woocommerce, bulk, price, bulk edit, bulk pricing
 Requires at least: 5.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 2.1.0
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,8 +125,10 @@ Also the support are a very professional persons. Like it!” - ⭐⭐⭐⭐⭐ 
 
 == Screenshots ==
 
-1. Settings
-2. Change prices
+1. Change prices: what to change and which products
+2. Review: old and new prices before anything changes
+3. History: the last change, with undo
+4. Settings
 
 = Feedback =
 
@@ -141,6 +143,35 @@ Then activate the plugin through the "Plugins" menu in WordPress.
 Finally, change your prices at "WooCommerce > Bulk Price Editor". The settings are at "WPFactory > Bulk Price Editor".
 
 == Changelog ==
+
+= 3.0.0 - 28/12/2026 =
+* Fix - Shop - Sorting and filtering by price now use the new prices right after a change.
+* Fix - Sale prices - A new sale price on a product that was not on sale is now charged. Before, customers saw the sale price and paid the regular price.
+* Fix - Sale prices - Products with a sale price but without a regular price no longer lose their prices.
+* Fix - One price for all products no longer adds a sale price to products that are not on sale.
+* Fix - Prices that are not numbers no longer stop the change halfway. They are listed and left as they are.
+* Fix - Empty and zero values in the form no longer cause errors.
+* Fix - Categories with letters of other alphabets can now be used.
+* Fix - Undo now also works for products with a custom status.
+* Fix - Pro - "Pretty prices" no longer turn small prices into zero, and follow the number of decimals of the shop.
+* Fix - Pro - Attribute filter now includes variations for "Any" value and attributes that are not used for variations.
+* Feature - The page now has three steps: what to change, which products, review and apply. Nothing changes without a review.
+* Feature - Prices change in small steps with a progress bar. A change can be stopped and continued.
+* Feature - "Put on sale" and "Remove sales" added; prices can be lowered by % or by an amount.
+* Feature - Filters: several categories, leave out categories or products, products and variations by name, price, stock, sale, status.
+* Feature - The review warns about prices that become zero, drop by more than half, or were changed a moment ago.
+* Feature - "History" tab with the last change, its old and new prices, and undo.
+* Feature - Pro - History of the last 20 changes (can be set), each with undo.
+* Feature - Pro - Planned changes: change prices at a set time, and put them back at a set time.
+* Feature - Pro - Start and end dates for sales.
+* Feature - Pro - Price endings (.99, .95, .90) and a lowest price (amount, or product cost plus %).
+* Feature - Pro - Tax class filter; several tags and attribute values at once.
+* Feature - Pro - Saved changes, and CSV download of old and new prices.
+* Dev - Admin settings restyled. All settings keep their names and values.
+* Dev - Cart and Checkout blocks compatibility declared.
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
+* WC tested up to: 11.4.
+* Requires at least: 5.3. Requires PHP: 7.4. Tested up to: 7.2.
 
 = 2.1.0 - 25/11/2026 =
 * Feature - Tool - "Undo last change" button: puts back the regular and sale prices from before the last price change, for simple products and variations. The tool keeps the last change only.

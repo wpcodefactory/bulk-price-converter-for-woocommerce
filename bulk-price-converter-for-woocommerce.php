@@ -3,14 +3,14 @@
 Plugin Name: Price Update: Bulk Pricing Editor for WooCommerce
 Plugin URI: https://wpfactory.com/item/bulk-price-converter-for-woocommerce-plugin/
 Description: Save your time with all-in-one bulk price converter for all your WooCommerce store products, change your prices, add a fixed amount or multiply prices for all your products with a couple of clicks.
-Version: 2.1.0
+Version: 3.0.0
 Author: WPFactory
 Author URI: https://wpfactory.com
 Requires at least: 5.3
 Requires PHP: 7.4
 Text Domain: bulk-price-converter-for-woocommerce
 Domain Path: /langs
-WC tested up to: 11.3
+WC tested up to: 11.4
 Requires Plugins: woocommerce
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -34,7 +34,7 @@ final class Alg_WC_Bulk_Price_Converter {
 	 * @var   string
 	 * @since 1.2.0
 	 */
-	public $version = '2.1.0';
+	public $version = '3.0.0';
 
 	/**
 	 * @var Alg_WC_Bulk_Price_Converter The single instance of the class
