@@ -252,7 +252,7 @@
 /* Options that are only in Pro. */
 .alg-wc-bpc-pro-badge {
 	display: inline-block;
-	margin-inline-start: 4px;
+	margin-inline-start: 8px;
 	padding: 0 8px;
 	border-radius: 10px;
 	background: var(--alg-wc-bpc-accent);
@@ -267,6 +267,19 @@
 a.alg-wc-bpc-pro-badge:hover,
 a.alg-wc-bpc-pro-badge:focus {
 	color: #fff;
+}
+
+/* On the settings page: at the end of the title column, next to the title. */
+.alg-wc-bpc-card .form-table th:has(.alg-wc-bpc-pro-badge) {
+	position: relative;
+	padding-inline-end: 64px;
+}
+
+.alg-wc-bpc-card .form-table th .alg-wc-bpc-pro-badge {
+	position: absolute;
+	top: 25px;
+	inset-inline-end: 16px;
+	margin: 0;
 }
 
 /* A box next to the settings. */
@@ -490,8 +503,46 @@ a.alg-wc-bpc-pro-badge:focus {
 }
 
 .alg-wc-bpc-field__label {
-	padding-top: 5px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding-top: 10px;
 	font-weight: 500;
+	line-height: 20px;
+}
+
+/* All Pro badges in one line below each other. */
+.alg-wc-bpc-field__label .alg-wc-bpc-pro-badge {
+	flex: none;
+	margin-top: 1px;
+}
+
+/* The fields of one row have the same height. */
+.alg-wc-bpc-field__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.alg-wc-bpc-field__row select:not([multiple]),
+.alg-wc-bpc-field__row input[type="number"],
+.alg-wc-bpc-field__row input[type="date"] {
+	box-sizing: border-box;
+	height: 40px;
+	margin: 0;
+}
+
+/* No arrows: they would change the last decimal only. */
+.alg-wc-bpc-field input[type="number"] {
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.alg-wc-bpc-field input[type="number"]::-webkit-inner-spin-button,
+.alg-wc-bpc-field input[type="number"]::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
 }
 
 .alg-wc-bpc-field input[type="number"],
@@ -712,6 +763,7 @@ a.alg-wc-bpc-pro-badge:focus {
 	}
 
 	.alg-wc-bpc-field__label {
+		justify-content: flex-start;
 		padding: 0 0 6px;
 	}
 

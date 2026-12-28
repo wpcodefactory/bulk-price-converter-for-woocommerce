@@ -59,7 +59,7 @@ class Alg_WC_Bulk_Price_Converter_Settings_General extends Alg_WC_Bulk_Price_Con
 			),
 			array(
 				'title'     => __( 'Products per step', 'bulk-price-converter-for-woocommerce' ),
-				'desc'      => __( 'Prices are checked in small steps of 100 products or fewer. Enter a smaller number, for example 20, if your server stops during a check.', 'bulk-price-converter-for-woocommerce' ),
+				'desc'      => __( 'Prices are reviewed in small steps of 100 products or fewer. Enter a smaller number, for example 20, if your server stops during a review.', 'bulk-price-converter-for-woocommerce' ),
 				'id'        => 'alg_wc_bulk_price_converter_block_size',
 				'default'   => 1024,
 				'type'      => 'number',

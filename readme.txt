@@ -36,7 +36,7 @@ The efficiency and convenience of using our plugin will make you wish you had kn
 
 ## 🚀 Main Features: FREE Version##
 
-Three steps on one page: choose what to change, choose which products, then check the old and new prices. Nothing changes until you confirm.
+Three steps on one page: choose what to change, choose which products, then review the old and new prices. Nothing changes until you confirm.
 
 ### 🚀 **Raise or lower prices by % or by an amount** ###
 For example 10% more for the new season, or 5 less for a promotion.
@@ -45,7 +45,7 @@ Give all products, or only the ones you choose, the same price.
 ### 🚀 **Put products on sale, and take them off again** ###
 Take a percentage or an amount off the regular price of many products at once. "Remove sales" brings the regular prices back.
 ### 🚀 **See old and new prices first** ###
-The check lists every product and variation with its old and new price, and warns you about prices that become zero, drop by more than half, or were changed a moment ago.
+The review lists every product and variation with its old and new price, and warns you about prices that become zero, drop by more than half, or were changed a moment ago.
 ### 🚀 **Undo** ###
 One click puts back all prices from before your last change.
 ### 🚀 **Choose the products** ###
@@ -77,7 +77,7 @@ By tag, by attribute (for example size or color) and by tax class.
 ### 🏆 **Save changes you make often** ###
 Fill in the form with one click the next time.
 ### 🏆 **Download old and new prices** ###
-Get a CSV file of a check or of any change in the history.
+Get a CSV file of a review or of any change in the history.
 ### 🏆 **Divide and subtract** ###
 Two more steps under "Advanced".
 

@@ -170,6 +170,13 @@
 	}
 
 	if ( form ) {
+		// The arrow keys would change the last decimal only
+		form.addEventListener( 'keydown', function ( event ) {
+			if ( 'number' === event.target.type && ( 'ArrowUp' === event.key || 'ArrowDown' === event.key ) ) {
+				event.preventDefault();
+			}
+		} );
+
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 			run( { do: 'check' }, form );

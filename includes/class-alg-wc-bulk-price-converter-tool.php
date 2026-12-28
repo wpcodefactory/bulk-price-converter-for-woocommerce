@@ -395,7 +395,7 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 		if ( apply_filters( 'alg_wc_bpc_has_item_filter', ( '' !== $atts['price_from'] || '' !== $atts['price_to'] || 'any' !== $atts['stock_status'] || 'any' !== $atts['on_sale'] ), $atts ) ) {
 			return sprintf(
 				/* translators: %s: number of products. */
-				_n( 'Up to %s product matches. The check in step 3 looks at the other filters.', 'Up to %s products match. The check in step 3 looks at the other filters.', $count, 'bulk-price-converter-for-woocommerce' ),
+				_n( 'Up to %s product matches. The review in step 3 looks at the other filters.', 'Up to %s products match. The review in step 3 looks at the other filters.', $count, 'bulk-price-converter-for-woocommerce' ),
 				number_format_i18n( $count )
 			);
 		}
@@ -461,7 +461,7 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 		switch ( $run['status'] ) {
 			case 'checking':
 				/* translators: 1: number of products checked. 2: number of products in total. */
-				return sprintf( __( 'Checking prices: %1$s of %2$s products', 'bulk-price-converter-for-woocommerce' ), number_format_i18n( $run['pos'] ), number_format_i18n( $run['total'] ) );
+				return sprintf( __( 'Reviewing prices: %1$s of %2$s products', 'bulk-price-converter-for-woocommerce' ), number_format_i18n( $run['pos'] ), number_format_i18n( $run['total'] ) );
 			case 'running':
 				/* translators: 1: number of prices changed. 2: number of prices in total. */
 				return sprintf( __( 'Changing prices: %1$s of %2$s', 'bulk-price-converter-for-woocommerce' ), number_format_i18n( $run['done'] ), number_format_i18n( $run['items'] ) );
@@ -494,8 +494,8 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 			'bad_price'     => __( 'Not changed: the saved price is not a number. Fix it on the product page', 'bulk-price-converter-for-woocommerce' ),
 			'no_regular'    => __( 'Not changed: no regular price', 'bulk-price-converter-for-woocommerce' ),
 			'not_lower'     => __( 'Not changed: the sale price would not be lower than the regular price', 'bulk-price-converter-for-woocommerce' ),
-			'edited'        => __( 'Not changed: somebody edited the price after the check', 'bulk-price-converter-for-woocommerce' ),
-			'deleted'       => __( 'Not changed: the product was deleted after the check', 'bulk-price-converter-for-woocommerce' ),
+			'edited'        => __( 'Not changed: somebody edited the price after the review', 'bulk-price-converter-for-woocommerce' ),
+			'deleted'       => __( 'Not changed: the product was deleted after the review', 'bulk-price-converter-for-woocommerce' ),
 			'same'          => __( 'Already have this price, or have no price to change', 'bulk-price-converter-for-woocommerce' ),
 		) );
 	}
@@ -837,11 +837,11 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 		$desc  = ( '' !== $field['desc'] ? ' aria-describedby="' . esc_attr( $id ) . '_desc"' : '' );
 		$step  = 1 / pow( 10, min( 10, max( 0, (int) get_option( 'alg_wc_bulk_price_converter_step', 6 ) ) ) );
 		echo '<div class="alg-wc-bpc-field"><div class="alg-wc-bpc-field__label"><label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label>' .
-			( $field['is_pro'] ? wp_kses_post( alg_wc_bulk_price_converter()->header->get_pro_badge() ) : '' ) . '</div><div class="alg-wc-bpc-field__input">';
+			( $field['is_pro'] ? wp_kses_post( alg_wc_bulk_price_converter()->header->get_pro_badge() ) : '' ) . '</div><div class="alg-wc-bpc-field__input"><div class="alg-wc-bpc-field__row">';
 		if ( ! empty( $field['before'] ) ) {
 			echo '<select name="alg_wc_bpc_' . esc_attr( $field['before']['name'] ) . '" aria-label="' . esc_attr( $field['before']['label'] ) . '"' . esc_attr( $lock ) . '>';
 			$this->output_options( $field['before']['options'], '' );
-			echo '</select> ';
+			echo '</select>';
 		}
 		switch ( $field['type'] ) {
 			case 'select':
@@ -862,7 +862,7 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 					( 'number' === $field['type'] ? ' step="' . esc_attr( rtrim( number_format( $step, 10, '.', '' ), '0' ) ) . '"' . ( '' !== $field['min'] ? ' min="' . esc_attr( $field['min'] ) . '"' : '' ) : '' ) .
 					esc_attr( $lock ) . $desc . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 		}
-		echo ( '' !== $field['unit'] ? ' <span class="alg-wc-bpc-unit">' . esc_html( $field['unit'] ) . '</span>' : '' );
+		echo ( '' !== $field['unit'] ? '<span class="alg-wc-bpc-unit">' . esc_html( $field['unit'] ) . '</span>' : '' ) . '</div>';
 		echo ( '' !== $field['desc'] ? '<p class="description" id="' . esc_attr( $id ) . '_desc">' . esc_html( $field['desc'] ) . '</p>' : '' );
 		echo '</div></div>';
 	}
@@ -1052,10 +1052,10 @@ class Alg_WC_Bulk_Price_Converter_Tool {
 				<p id="alg-wc-bpc-count" class="alg-wc-bpc-count" role="status"></p>
 			</div>
 			<div class="alg-wc-bpc-card">
-				<h2><span class="alg-wc-bpc-step">3</span> <?php esc_html_e( 'Check and apply', 'bulk-price-converter-for-woocommerce' ); ?></h2>
+				<h2><span class="alg-wc-bpc-step">3</span> <?php esc_html_e( 'Review and apply', 'bulk-price-converter-for-woocommerce' ); ?></h2>
 				<p class="alg-wc-bpc-intro"><?php esc_html_e( 'See the old and new prices first. Nothing changes until you confirm.', 'bulk-price-converter-for-woocommerce' ); ?></p>
 				<div class="alg-wc-bpc-actions">
-					<button type="submit" class="button button-primary"><?php esc_html_e( 'Check prices', 'bulk-price-converter-for-woocommerce' ); ?></button>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Review', 'bulk-price-converter-for-woocommerce' ); ?></button>
 					<button type="reset" class="button"><?php esc_html_e( 'Clear the form', 'bulk-price-converter-for-woocommerce' ); ?></button>
 					<?php echo apply_filters( 'alg_wc_bpc_form_actions', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 				</div>

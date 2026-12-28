@@ -264,7 +264,7 @@ class Alg_WC_Bulk_Price_Converter_Runs {
 	function start( $id ) {
 		$run = $this->get( $id );
 		if ( ! $run || 'checked' !== $run['status'] ) {
-			return new WP_Error( 'alg_wc_bpc_status', __( 'This check is no longer available. Please check the prices again.', 'bulk-price-converter-for-woocommerce' ) );
+			return new WP_Error( 'alg_wc_bpc_status', __( 'This review is no longer available. Please review the prices again.', 'bulk-price-converter-for-woocommerce' ) );
 		}
 		$run['status'] = 'running';
 		$run['time']   = time();
@@ -366,7 +366,7 @@ class Alg_WC_Bulk_Price_Converter_Runs {
 		} finally {
 			$this->unlock();
 		}
-		return ( $run ? $run : new WP_Error( 'alg_wc_bpc_status', __( 'This check is no longer available. Please check the prices again.', 'bulk-price-converter-for-woocommerce' ) ) );
+		return ( $run ? $run : new WP_Error( 'alg_wc_bpc_status', __( 'This review is no longer available. Please review the prices again.', 'bulk-price-converter-for-woocommerce' ) ) );
 	}
 
 	/**

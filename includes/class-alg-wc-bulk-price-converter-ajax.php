@@ -83,7 +83,7 @@ class Alg_WC_Bulk_Price_Converter_Ajax {
 			case 'rows':
 				$run = $plugin->runs->get( $id );
 				if ( ! $run ) {
-					wp_send_json_error( __( 'This check is no longer available. Please check the prices again.', 'bulk-price-converter-for-woocommerce' ) );
+					wp_send_json_error( __( 'This review is no longer available. Please review the prices again.', 'bulk-price-converter-for-woocommerce' ) );
 				}
 				wp_send_json_success( $plugin->tool->get_rows_html(
 					$run,
