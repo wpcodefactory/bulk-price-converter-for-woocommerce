@@ -26,7 +26,7 @@ The efficiency and convenience of using our plugin will make you wish you had kn
 #### Useful Links ####
 * **[Plugin Main Page](https://wpfactory.com/item/bulk-price-editor-for-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Plugin Main Page")**
 * **[Plugin Support Forum](https://wpfactory.com/support/item/bulk-price-editor-for-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Plugin Support Forum")**
-* **[Documentation & How to](https://wpfactory.com/docs/bulk-price-editor-for-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Documentation & How to")**
+* **[Documentation & How to](https://wpfactory.com/docs/bulk-price-editor/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Documentation & How to")**
 
 ## 🤝 Recommended By##
 * [Common Ninja: Price Update: Bulk Pricing Editor for WooCommerce](https://www.commoninja.com/discover/wordpress/plugin/bulk-price-converter-for-woocommerce "Common Ninja: Price Update: Bulk Pricing Editor for WooCommerce")
