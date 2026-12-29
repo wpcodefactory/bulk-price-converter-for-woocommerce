@@ -446,7 +446,7 @@ class Alg_WC_Bulk_Price_Converter_Core {
 						if ( $price === $regular ) {
 							$touched = array( 2, 0 );
 							$new[2]  = $new[0];
-							if ( $price === $sale && (float) $sale < (float) $new[0] && $this->is_sale_time( $old[3], $old[4] ) ) {
+							if ( '' !== $sale && $price === $sale && (float) $sale < (float) $new[0] && $this->is_sale_time( $old[3], $old[4] ) ) {
 								$new[2] = $sale; // All prices were the same: now the sale price is lower, customers pay that one.
 							}
 						}
